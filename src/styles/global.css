@@ -604,6 +604,199 @@
     transform: scale(1.5);
     box-shadow: 0 0 12px var(--color-neon-soft);
   }
+
+  /* ---------- Alojamientos ---------- */
+
+  /* Banner de la sección Servicios que lleva a /alojamientos. */
+  .stay-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(185, 84, 255, 0.3);
+    background:
+      linear-gradient(90deg, rgba(185, 84, 255, 0.12), rgba(255, 78, 205, 0.05) 60%, transparent),
+      var(--color-surface);
+    transition:
+      border-color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .stay-banner:hover {
+    border-color: rgba(185, 84, 255, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 24px 60px -24px var(--color-neon-soft);
+  }
+
+  .stay-banner-icon {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    margin: 0;
+    border-radius: 0.875rem;
+  }
+
+  .stay-banner-arrow {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    color: #fff;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .stay-banner:hover .stay-banner-arrow {
+    border-color: transparent;
+    background-image: linear-gradient(90deg, var(--color-neon), var(--color-neon-2));
+  }
+
+  @media (min-width: 768px) {
+    .stay-banner {
+      gap: 1.25rem;
+      padding: 1.25rem 1.75rem;
+    }
+
+    .stay-banner-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 1rem;
+    }
+
+    .stay-banner-arrow {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+
+  /* Marco de navegador para las capturas. */
+  .browser-frame {
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-surface-2);
+    box-shadow:
+      0 40px 100px -40px rgba(185, 84, 255, 0.55),
+      0 0 0 1px rgba(185, 84, 255, 0.08);
+  }
+
+  .browser-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Marco de celular para las capturas móviles. */
+  .phone-frame {
+    overflow: hidden;
+    border-radius: 1.75rem;
+    border: 6px solid #1b1b22;
+    background: #1b1b22;
+    box-shadow:
+      0 30px 80px -30px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 0 40px -10px var(--color-neon-soft);
+  }
+
+  .phone-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.3rem;
+  }
+
+  /* Diagrama de sincronización: plataformas ⇄ tu calendario. */
+  .sync-platform {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.125rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .sync-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+  }
+
+  .sync-line {
+    position: relative;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: rgba(185, 84, 255, 0.4);
+  }
+
+  /* Pulso que viaja por la línea, como datos sincronizándose. */
+  .sync-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--color-neon), var(--color-neon-2), transparent);
+    animation: sync-flow 2.4s ease-in-out infinite;
+  }
+
+  .sync-line-v::after {
+    background: linear-gradient(180deg, transparent, var(--color-neon), var(--color-neon-2), transparent);
+    animation-name: sync-flow-v;
+  }
+
+  @keyframes sync-flow {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes sync-flow-v {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  .sync-hub {
+    animation: hint-pulse 2.4s ease-in-out infinite;
+  }
+
+  /* Mini calendario del diagrama. */
+  .mini-cal {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.3rem;
+  }
+
+  .mini-cal span {
+    aspect-ratio: 1;
+    border-radius: 0.4rem;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .mini-cal .is-booking {
+    background: #3b6fd8;
+  }
+
+  .mini-cal .is-airbnb {
+    background: #ff5a5f;
+  }
+
+  .mini-cal .is-direct {
+    background-image: linear-gradient(135deg, var(--color-neon), var(--color-neon-2));
+  }
 }
 
 /* Permite animar el ángulo del borde degradado del chip del hero. */

@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { SITE_URL } from "../config";
 
-const PAGES = ["/"];
+const PAGES = ["/", "/alojamientos"];
 
 export const GET: APIRoute = () => {
   const lastmod = new Date().toISOString().slice(0, 10);

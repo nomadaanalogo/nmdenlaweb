@@ -66,6 +66,11 @@ export const SERVICES = [
     description: "Creación y optimización del Perfil de Empresa en Google para atraer clientes cercanos.",
   },
   {
+    name: "Páginas web para alojamientos con reservas",
+    description:
+      "Webs para hoteles, cabañas, glampings y casas de alquiler con calendario de disponibilidad, precios por temporada, gestión de reservas y sincronización con Booking y Airbnb.",
+  },
+  {
     name: "Visibilidad en buscadores de IA",
     description: "Preparamos tu negocio para aparecer en las respuestas de ChatGPT, Gemini y otras IAs.",
   },

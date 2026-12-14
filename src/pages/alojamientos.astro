@@ -1,0 +1,455 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Icon from "../components/Icon.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+import { WHATSAPP_URL } from "../config";
+import { FAQ_ALOJAMIENTOS } from "../data/alojamientos";
+
+// Capturas de aldeadeamalia.com (escritorio 1440×900 y celular 390×844 @2x).
+import shotHero from "../assets/alojamientos/hero.png";
+import shotCasas from "../assets/alojamientos/casas.png";
+import shotCalendario from "../assets/alojamientos/calendario.png";
+import shotMovilHero from "../assets/alojamientos/movil-hero.png";
+import shotMovilCalendario from "../assets/alojamientos/movil-calendario.png";
+
+const EXAMPLE = { name: "La Aldea de Amalia", url: "https://aldeadeamalia.com", domain: "aldeadeamalia.com", place: "Mar del Plata · Argentina" };
+
+const WA_STAY = `${WHATSAPP_URL}?text=${encodeURIComponent("¡Hola! Quiero una página web para mi alojamiento con calendario y reservas.")}`;
+
+// <b>…</b> resalta en blanco las frases clave.
+const FEATURES = [
+  {
+    icon: "calendar" as const,
+    title: "Calendario de disponibilidad",
+    text: "Tus huéspedes ven <b>qué fechas están libres</b> y el precio de cada noche, en cada cabaña, casa o habitación.",
+  },
+  {
+    icon: "tag" as const,
+    title: "Precios por temporada",
+    text: "Cambia precios para <b>temporada alta, baja o fechas especiales</b> y define la estadía mínima, cuando quieras.",
+  },
+  {
+    icon: "clipboard" as const,
+    title: "Gestión de reservas",
+    text: "Mira tus reservas en un solo lugar y <b>bloquea fechas</b> cuando no quieras recibir huéspedes.",
+  },
+  {
+    icon: "sync" as const,
+    title: "Conectada con Booking y Airbnb",
+    text: "Sincronizamos tu calendario con <b>Booking, Airbnb, Vrbo</b> o la plataforma que uses. Adiós a las dobles reservas.",
+  },
+  {
+    icon: "message" as const,
+    title: "Reservas directas por WhatsApp",
+    text: "El huésped elige fechas, ve el <b>total calculado</b> y te escribe con todo listo. <b>Sin comisión de plataforma.</b>",
+  },
+  {
+    icon: "mapPin" as const,
+    title: "Fotos, ubicación y Google",
+    text: "Galería de cada unidad, cómo llegar y <b>SEO para aparecer en Google y Maps</b> cuando buscan dónde hospedarse.",
+  },
+];
+
+const PLATFORMS = [
+  { name: "Booking.com", color: "#3b6fd8" },
+  { name: "Airbnb", color: "#ff5a5f" },
+  { name: "Vrbo y otras", color: "#93939c" },
+];
+
+// Mini calendario del diagrama: 28 días, con reservas de cada origen.
+const MINI_CAL = Array.from({ length: 28 }, (_, i) => {
+  if ([2, 3, 4].includes(i) || [17, 18].includes(i)) return "is-booking";
+  if ([8, 9, 10, 11].includes(i) || [24, 25, 26].includes(i)) return "is-airbnb";
+  if ([14, 15].includes(i) || [21].includes(i)) return "is-direct";
+  return "";
+});
+
+const SEASONS = [
+  { range: "1 – 28 dic", label: "Temporada media", price: "$ 180.000" },
+  { range: "29 – 31 dic", label: "Fin de año", price: "$ 250.000" },
+  { range: "1 – 15 ene", label: "Temporada alta", price: "$ 270.000" },
+  { range: "16 – 31 ene", label: "Temporada alta", price: "$ 220.000" },
+];
+
+const BOOKINGS = [
+  { who: "Laura M.", dates: "26 – 29 dic", unit: "Cabaña 1", source: "Booking", color: "#3b6fd8" },
+  { who: "Andrés P.", dates: "30 dic – 2 ene", unit: "Cabaña 2", source: "Airbnb", color: "#ff5a5f" },
+  { who: "Camila R.", dates: "4 – 7 ene", unit: "Cabaña 1", source: "Tu web", color: "#b954ff" },
+];
+
+const DELAY_CLASSES = ["reveal-delay-1", "reveal-delay-2", "reveal-delay-3"];
+---
+
+<Layout
+  title="Páginas web para alojamientos con reservas y calendario | nmdenlaweb"
+  description="Webs para hoteles, cabañas, glampings y casas de alquiler con calendario de disponibilidad, precios por temporada, gestión de reservas y sincronización con Booking y Airbnb."
+  faq={FAQ_ALOJAMIENTOS}
+>
+  <Nav home={false} />
+
+  <main>
+    <!-- ---------- Hero ---------- -->
+    <section id="top" class="relative overflow-x-clip bg-grid">
+      <div class="glow-blob left-1/2 -top-24 h-112 w-3xl -translate-x-1/2 bg-neon/25" data-parallax="0.12" aria-hidden="true"></div>
+      <div class="glow-blob -right-32 top-96 h-96 w-96 bg-neon-2/15" data-parallax="-0.08" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 md:px-10 md:pt-36 md:pb-24 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
+        <div class="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left md:gap-6">
+          <span class="hero-chip">
+            <span class="hero-chip-check" aria-hidden="true">
+              <Icon name="bed" class="h-3 w-3 md:h-3.5 md:w-3.5" />
+            </span>
+            <span>Hoteles, cabañas, glampings y casas</span>
+          </span>
+
+          <h1 class="animate-fade-up font-display text-balance text-[2.1rem] font-bold leading-[1.05] tracking-[-0.03em] text-white [animation-delay:90ms] sm:text-5xl md:text-6xl">
+            Tu propia web de reservas, <span class="text-gradient">sin pagar comisión</span>
+          </h1>
+
+          <p class="animate-fade-up max-w-xl text-base leading-relaxed text-muted [animation-delay:180ms] md:text-xl">
+            Calendario con disponibilidad real, precios que tú controlas y sincronización con{" "}
+            <strong class="font-medium text-white">Booking, Airbnb</strong> y las plataformas que ya usas.
+          </p>
+
+          <div class="animate-fade-up mt-1 flex w-full flex-col items-center gap-3 [animation-delay:270ms] sm:w-auto sm:flex-row lg:items-start">
+            <a href="/#diagnostico" class="btn-primary w-full whitespace-nowrap sm:w-auto">
+              Quiero mi web de reservas
+              <Icon name="arrowRight" />
+            </a>
+            <a
+              href="#ejemplo"
+              class="neon-ring flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[0.9375rem] font-medium text-white transition-colors hover:bg-white/5 sm:w-auto md:px-7 md:py-4 md:text-base"
+            >
+              Ver ejemplo
+            </a>
+          </div>
+        </div>
+
+        <!-- Captura de escritorio + celular superpuesto -->
+        <div class="animate-fade-up relative pb-10 [animation-delay:200ms] sm:pb-0 sm:pr-16 lg:pr-12">
+          <div class="browser-frame">
+            <div class="flex items-center gap-1.5 border-b border-line bg-surface-2 px-3 py-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+              <span class="ml-3 truncate rounded-md bg-ink px-3 py-1 text-xs text-muted">{EXAMPLE.domain}</span>
+            </div>
+            <Image
+              src={shotCalendario}
+              alt="Calendario de disponibilidad con precio por noche y total estimado de la reserva"
+              widths={[640, 960, 1440]}
+              sizes="(min-width: 1024px) 600px, 100vw"
+              loading="eager"
+            />
+          </div>
+          <div class="phone-frame absolute right-0 -bottom-2 w-[34%] max-w-44 sm:-bottom-10 lg:-right-4">
+            <Image
+              src={shotMovilCalendario}
+              alt="Calendario de reservas en el celular"
+              widths={[240, 390]}
+              sizes="176px"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Qué incluye ---------- -->
+    <section id="incluye" class="section-scroll-offset relative overflow-x-clip">
+      <div class="glow-blob left-1/2 top-1/2 h-80 w-3xl -translate-x-1/2 -translate-y-1/2 bg-neon/10" data-parallax="0.06" aria-hidden="true"></div>
+
+      <div class="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:px-10 md:py-28">
+        <div class="reveal mb-8 text-center md:mb-14">
+          <p class="mb-2 text-xs uppercase tracking-[0.25em] text-muted md:mb-3 md:text-sm">Qué incluye</p>
+          <h2 class="font-display text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            Todo para llenar tu alojamiento <span class="text-gradient">sin enredos</span>
+          </h2>
+        </div>
+
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {
+            FEATURES.map((item, i) => (
+              <li class:list={["reveal group service-card", DELAY_CLASSES[i % 3]]}>
+                <div class="service-icon">
+                  <Icon name={item.icon} class="icon-neon h-8 w-8 md:h-10 md:w-10" />
+                </div>
+                <h3 class="font-display text-lg font-semibold leading-snug text-white md:text-xl">{item.title}</h3>
+                <p
+                  class="text-sm leading-relaxed text-muted md:text-base [&_b]:font-medium [&_b]:text-white"
+                  set:html={item.text}
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Sincronización ---------- -->
+    <section id="sincronizacion" class="section-scroll-offset relative overflow-x-clip border-y border-line bg-surface/60">
+      <div class="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:px-10 md:py-28 lg:grid-cols-2 lg:gap-16">
+        <div class="reveal text-center lg:text-left">
+          <p class="mb-2 text-xs uppercase tracking-[0.25em] text-muted md:mb-3 md:text-sm">Sincronización</p>
+          <h2 class="font-display text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            Un solo calendario para <span class="text-gradient">todas tus plataformas</span>
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted md:mt-6 md:text-lg lg:mx-0">
+            Si alguien reserva en Airbnb, esas fechas se bloquean en tu web y en Booking. Si reservan en tu web,
+            se bloquean en las plataformas. Tú no tienes que actualizar nada a mano.
+          </p>
+          <ul class="mx-auto mt-6 flex max-w-md flex-col gap-3 text-left text-sm text-white md:text-base lg:mx-0">
+            <li class="flex items-start gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-neon" />Sin dobles reservas entre plataformas</li>
+            <li class="flex items-start gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-neon" />Sigues recibiendo huéspedes de Booking y Airbnb</li>
+            <li class="flex items-start gap-3"><Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-neon" />Las reservas directas no pagan comisión de plataforma</li>
+          </ul>
+        </div>
+
+        <!-- Diagrama: plataformas ⇄ tu web -->
+        <div class="reveal reveal-delay-1 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-0" aria-hidden="true">
+          <div class="flex flex-col gap-3 sm:w-[38%]">
+            {
+              PLATFORMS.map((p) => (
+                <div class="sync-platform text-sm md:text-base">
+                  <span class="sync-dot" style={`background:${p.color}`} />
+                  {p.name}
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="relative flex h-20 items-center justify-center sm:h-auto sm:flex-1 sm:self-stretch">
+            <div class="sync-line sync-line-v absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 sm:hidden"></div>
+            <div class="sync-line absolute inset-x-0 top-1/2 hidden h-0.5 -translate-y-1/2 sm:block"></div>
+            <div class="sync-hub relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-linear-to-br from-neon to-neon-2 text-white">
+              <Icon name="sync" class="h-5 w-5" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-neon/30 bg-surface p-4 shadow-[0_24px_60px_-30px_var(--color-neon-soft)] sm:w-[44%] md:p-5">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <span class="font-display text-sm font-semibold text-white md:text-base">Tu web</span>
+              <span class="rounded-full bg-neon/15 px-2 py-0.5 text-[0.6875rem] font-semibold text-neon">Sincronizado</span>
+            </div>
+            <div class="mini-cal">
+              {MINI_CAL.map((cls) => <span class={cls} />)}
+            </div>
+            <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[0.6875rem] text-muted">
+              <span class="flex items-center gap-1.5"><span class="sync-dot h-2 w-2" style="background:#3b6fd8"></span>Booking</span>
+              <span class="flex items-center gap-1.5"><span class="sync-dot h-2 w-2" style="background:#ff5a5f"></span>Airbnb</span>
+              <span class="flex items-center gap-1.5"><span class="sync-dot h-2 w-2 bg-linear-to-br from-neon to-neon-2"></span>Tu web</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Panel: precios y reservas ---------- -->
+    <section id="panel" class="section-scroll-offset relative overflow-x-clip">
+      <div class="glow-blob -left-40 top-1/3 h-96 w-96 bg-neon/15" data-parallax="0.08" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:px-10 md:py-28 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <!-- Vista de ejemplo del panel -->
+        <figure class="reveal order-2 min-w-0 lg:order-1">
+          <div class="overflow-hidden rounded-2xl bg-white text-[#050506] shadow-[0_40px_100px_-40px_rgba(185,84,255,0.55)]">
+            <div class="flex items-center justify-between gap-3 border-b border-[#ece6f5] px-4 py-3 md:px-6 md:py-4">
+              <span class="font-display text-sm font-semibold md:text-base">Precios · Cabaña 1</span>
+              <span class="rounded-full bg-[#f6efff] px-3 py-1 text-xs font-medium text-neon">Mín. 2 noches</span>
+            </div>
+            <ul class="divide-y divide-[#f1ecf7]">
+              {
+                SEASONS.map((s) => (
+                  <li class="flex items-center gap-3 px-4 py-3 md:px-6">
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-semibold">{s.range}</p>
+                      <p class="text-xs text-[#71717a]">{s.label}</p>
+                    </div>
+                    <span class="rounded-lg border border-[#e4dcef] bg-[#faf8fd] px-3 py-1.5 text-sm font-semibold tabular-nums">
+                      {s.price}<span class="hidden font-normal text-[#71717a] sm:inline"> /noche</span>
+                    </span>
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#71717a]">
+                      <Icon name="pencil" class="h-4 w-4" />
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="border-t border-[#ece6f5] bg-[#faf8fd] px-4 py-3 md:px-6 md:py-4">
+              <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-neon">Próximas reservas</p>
+              <ul class="flex flex-col gap-2">
+                {
+                  BOOKINGS.map((b) => (
+                    <li class="flex items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm ring-1 ring-[#ece6f5]">
+                      <span class="sync-dot" style={`background:${b.color}`} />
+                      <span class="min-w-0 flex-1 truncate">
+                        <strong class="font-semibold">{b.who}</strong>
+                        <span class="text-[#71717a]"> · {b.unit} · {b.dates}</span>
+                      </span>
+                      <span class="shrink-0 text-xs font-medium" style={`color:${b.color}`}>{b.source}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-center text-xs text-muted">Vista de ejemplo del panel de precios y reservas.</figcaption>
+        </figure>
+
+        <div class="reveal reveal-delay-1 order-1 text-center lg:order-2 lg:text-left">
+          <p class="mb-2 text-xs uppercase tracking-[0.25em] text-muted md:mb-3 md:text-sm">Tú tienes el control</p>
+          <h2 class="font-display text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            Cambia precios y fechas <span class="text-gradient">en segundos</span>
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted md:mt-6 md:text-lg lg:mx-0">
+            Sube el precio para puentes y temporada alta, bloquea los días que quieras descansar y revisa todas
+            tus reservas, vengan de donde vengan. Sin llamar a nadie ni tocar código.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Ejemplo real ---------- -->
+    <section id="ejemplo" class="section-scroll-offset relative overflow-x-clip border-t border-line bg-grid">
+      <div class="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:px-10 md:py-28">
+        <div class="reveal mb-8 text-center md:mb-14">
+          <p class="mb-2 text-xs uppercase tracking-[0.25em] text-muted md:mb-3 md:text-sm">Proyecto real</p>
+          <h2 class="font-display text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            Así quedó <span class="text-gradient">{EXAMPLE.name}</span>
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-muted md:mt-4 md:text-lg">
+            Dos casas de alquiler en {EXAMPLE.place}, con calendario conectado a Booking y reservas directas por WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:gap-6 lg:grid-cols-[1fr_auto]">
+          <div class="flex flex-col gap-4 md:gap-6">
+            <figure class="reveal browser-frame">
+              <div class="flex items-center gap-1.5 border-b border-line bg-surface-2 px-3 py-2 md:px-4 md:py-3">
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+                <span class="ml-3 truncate rounded-md bg-ink px-3 py-1 text-xs text-muted">{EXAMPLE.domain}</span>
+              </div>
+              <Image
+                src={shotHero}
+                alt={`Página de inicio de ${EXAMPLE.name} con buscador de fechas`}
+                widths={[640, 960, 1440]}
+                sizes="(min-width: 1024px) 780px, 100vw"
+              />
+              <figcaption class="border-t border-line px-4 py-3 text-sm text-muted">
+                <strong class="font-medium text-white">Inicio:</strong> el huésped busca por fechas desde el primer momento.
+              </figcaption>
+            </figure>
+
+            <figure class="reveal reveal-delay-1 browser-frame">
+              <Image
+                src={shotCasas}
+                alt={`Ficha de una de las casas de ${EXAMPLE.name} con fotos, capacidad y servicios`}
+                widths={[640, 960, 1440]}
+                sizes="(min-width: 1024px) 780px, 100vw"
+              />
+              <figcaption class="border-t border-line px-4 py-3 text-sm text-muted">
+                <strong class="font-medium text-white">Cada unidad:</strong> fotos, capacidad, servicios y su propio calendario.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="reveal reveal-delay-2 grid grid-cols-2 gap-4 sm:mx-auto sm:max-w-md md:gap-6 lg:flex lg:w-56 lg:flex-col">
+            <figure>
+              <div class="phone-frame">
+                <Image src={shotMovilHero} alt={`${EXAMPLE.name} en el celular`} widths={[240, 390]} sizes="(min-width: 1024px) 224px, 45vw" />
+              </div>
+              <figcaption class="mt-2 text-center text-xs text-muted">Pensada para celular</figcaption>
+            </figure>
+            <figure>
+              <div class="phone-frame">
+                <Image src={shotMovilCalendario} alt="Reserva con total estimado en el celular" widths={[240, 390]} sizes="(min-width: 1024px) 224px, 45vw" />
+              </div>
+              <figcaption class="mt-2 text-center text-xs text-muted">Total calculado y reserva por WhatsApp</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="reveal mt-8 flex justify-center md:mt-12">
+          <a
+            href={EXAMPLE.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="neon-ring flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.9375rem] font-medium text-white transition-colors hover:bg-white/5 md:px-8 md:py-4 md:text-base"
+          >
+            Visitar {EXAMPLE.domain}
+            <Icon name="arrowUpRight" class="h-4 w-4 md:h-5 md:w-5" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Preguntas ---------- -->
+    <section id="preguntas" class="section-scroll-offset relative overflow-x-clip border-t border-line">
+      <div class="relative mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 md:px-10 md:py-28">
+        <div class="reveal mb-6 text-center md:mb-10">
+          <p class="mb-2 text-xs uppercase tracking-[0.25em] text-muted md:mb-3 md:text-sm">Preguntas frecuentes</p>
+          <h2 class="font-display text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            Webs para <span class="text-gradient">alojamientos</span>
+          </h2>
+        </div>
+
+        <div class="reveal reveal-delay-1 flex flex-col gap-2.5 md:gap-3">
+          {
+            FAQ_ALOJAMIENTOS.map((item, i) => (
+              <details class="faq-item group" open={i === 0}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 md:p-5">
+                  <h3 class="font-display text-[0.9375rem] font-semibold leading-snug text-white md:text-lg">{item.q}</h3>
+                  <span class="faq-toggle" aria-hidden="true">
+                    <Icon name="plus" class="h-4 w-4" />
+                  </span>
+                </summary>
+                <p class="px-4 pb-4 text-sm leading-relaxed text-muted md:px-5 md:pb-5 md:text-base">{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Llamado final ---------- -->
+    <section id="contacto" class="section-scroll-offset relative flex flex-col overflow-x-clip">
+      <div class="glow-blob left-1/2 top-1/2 h-96 w-160 -translate-x-1/2 -translate-y-1/2 bg-neon/15" data-parallax="0.1" aria-hidden="true"></div>
+      <div class="glow-blob left-1/2 top-1/2 h-72 w-lg -translate-x-1/2 -translate-y-1/2 bg-neon-2/15" data-parallax="-0.06" aria-hidden="true"></div>
+
+      <div class="relative flex flex-col items-center justify-center px-4 py-20 sm:px-6 md:px-10 md:py-32">
+        <div class="reveal mx-auto max-w-4xl text-center">
+          <h2 class="font-display text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-6xl">
+            Que reserven contigo,<br /><span class="text-gradient">no con la plataforma.</span>
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-base text-muted md:mt-6 md:text-lg">
+            Cuéntanos cuántas unidades tienes y qué plataformas usas. Te enviamos una propuesta a tu medida.
+          </p>
+
+          <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-10 md:gap-4">
+            <a href="/#diagnostico" class="btn-primary w-full sm:w-auto">
+              Quiero mi propuesta
+              <Icon name="arrowRight" />
+            </a>
+            <a
+              href={WA_STAY}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="neon-ring flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.9375rem] font-medium text-white transition-colors hover:bg-white/5 sm:w-auto md:px-8 md:py-4 md:text-base"
+            >
+              <Icon name="message" class="h-4 w-4 md:h-5 md:w-5" />
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+    </section>
+  </main>
+
+  <WhatsAppFloat />
+</Layout>

@@ -1,9 +1,18 @@
 ---
+interface Props {
+  // En páginas internas los enlaces apuntan a las secciones de la página de inicio.
+  home?: boolean;
+}
+
+const { home = true } = Astro.props;
+const base = home ? "" : "/";
+
 const LINKS = [
-  { href: "#servicios", label: "Servicios" },
-  { href: "#diagnostico", label: "Propuesta" },
-  { href: "#portafolio", label: "Proyectos" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: `${base}#servicios`, label: "Servicios" },
+  { href: "/alojamientos", label: "Alojamientos" },
+  { href: `${base}#diagnostico`, label: "Propuesta" },
+  { href: `${base}#portafolio`, label: "Proyectos" },
+  { href: `${base}#preguntas`, label: "Preguntas" },
 ];
 ---
 
@@ -13,7 +22,7 @@ const LINKS = [
       nmd<span class="text-neon">enlaweb</span>
     </a>
 
-    <nav class="hidden items-center gap-10 md:flex">
+    <nav class="hidden items-center gap-6 md:flex lg:gap-10">
       {
         LINKS.map((link) => (
           <a

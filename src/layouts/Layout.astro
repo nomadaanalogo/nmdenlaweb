@@ -7,11 +7,14 @@ import { COLOMBIA_CITIES, FAQ, SERVICES, USA_CITIES } from "../data/faq";
 interface Props {
   title?: string;
   description?: string;
+  // Preguntas frecuentes de la página, publicadas como FAQPage.
+  faq?: { q: string; a: string }[];
 }
 
 const {
   title = "Diseño web y marketing digital en Colombia | nmdenlaweb",
   description = "Estudio de diseño web y marketing digital. Páginas web rápidas, SEO, Google Maps y visibilidad en IAs para negocios en Colombia y negocios hispanos en EE. UU.",
+  faq = FAQ,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
@@ -81,7 +84,7 @@ const jsonLd = {
       "@type": "FAQPage",
       "@id": `${canonical}#preguntas`,
       inLanguage: "es",
-      mainEntity: FAQ.map((item) => ({
+      mainEntity: faq.map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },
