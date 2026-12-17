@@ -1,0 +1,166 @@
+---
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { WHATSAPP_URL } from "../config";
+
+// Ventana con tres datos que arma el mensaje de WhatsApp.
+// La abre cualquier elemento de la página con el atributo data-stay-open.
+const TYPES = ["Cabaña", "Casa de huéspedes", "Apartamento por días", "Otro"];
+const WEB = [
+  { value: "Ya tengo", label: "Sí, ya tengo" },
+  { value: "No tengo", label: "No tengo" },
+];
+---
+
+<dialog
+  id="stay-dialog"
+  aria-labelledby="stay-title"
+  class="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-lg overflow-y-auto rounded-3xl bg-white p-0 text-ink backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+>
+  <form id="stay-form" data-url={WHATSAPP_URL} novalidate class="relative grid gap-5 p-5 md:gap-6 md:p-8">
+    <div class="pr-12">
+      <h2 id="stay-title" class="font-display text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+        Cuéntanos de tu alojamiento
+      </h2>
+      <p class="mt-1 text-sm text-zinc-600 md:text-base">Tres datos y seguimos por WhatsApp.</p>
+    </div>
+
+    <fieldset data-field="tipo">
+      <legend class="mb-2 text-sm font-semibold md:text-base">¿Qué alojamiento tienes?</legend>
+      <div class="grid grid-cols-2 gap-2">
+        {
+          TYPES.map((type) => (
+            <label class="diag-option stay-option">
+              <input type="radio" name="tipo" value={type} class="sr-only" required aria-describedby="stay-error-tipo" />
+              {type}
+            </label>
+          ))
+        }
+      </div>
+      <p id="stay-error-tipo" data-error hidden class="mt-2 text-sm text-red-700" role="alert">Elige una opción.</p>
+    </fieldset>
+
+    <div data-field="ubicacion">
+      <label for="stay-ubicacion" class="mb-2 block text-sm font-semibold md:text-base">¿Dónde está ubicado?</label>
+      <input
+        id="stay-ubicacion"
+        name="ubicacion"
+        type="text"
+        required
+        maxlength="100"
+        autocomplete="off"
+        aria-describedby="stay-error-ubicacion"
+        class="diag-input"
+        placeholder="Ej.: Guatapé, Antioquia"
+      />
+      <p id="stay-error-ubicacion" data-error hidden class="mt-2 text-sm text-red-700" role="alert">Escribe la ciudad o el pueblo.</p>
+    </div>
+
+    <fieldset data-field="web">
+      <legend class="mb-2 text-sm font-semibold md:text-base">¿Ya tienes página web?</legend>
+      <div class="grid grid-cols-2 gap-2">
+        {
+          WEB.map((option) => (
+            <label class="diag-option stay-option">
+              <input type="radio" name="web" value={option.value} class="sr-only" required aria-describedby="stay-error-web" />
+              {option.label}
+            </label>
+          ))
+        }
+      </div>
+      <p id="stay-error-web" data-error hidden class="mt-2 text-sm text-red-700" role="alert">Elige una opción.</p>
+    </fieldset>
+
+    <button type="submit" class="btn-whatsapp w-full">
+      <WhatsAppIcon class="h-5 w-5" />
+      Abrir WhatsApp
+    </button>
+
+    <button
+      type="button"
+      data-stay-close
+      aria-label="Cerrar"
+      class="absolute right-3 top-3 grid h-11 w-11 cursor-pointer place-items-center rounded-full text-zinc-600 transition-colors hover:bg-zinc-100 md:right-5 md:top-5"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </form>
+</dialog>
+
+<style>
+  .stay-option {
+    position: relative;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  :global(html:has(#stay-dialog[open])) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#stay-dialog");
+  const form = document.querySelector<HTMLFormElement>("#stay-form");
+
+  if (dialog && form) {
+    const value = (name: string) => String(new FormData(form).get(name) ?? "").trim();
+    const fields = Array.from(form.querySelectorAll<HTMLElement>("[data-field]"));
+
+    const validate = (field: HTMLElement) => {
+      const ok = value(field.dataset.field!) !== "";
+      field.querySelector<HTMLElement>("[data-error]")!.hidden = ok;
+      return ok;
+    };
+
+    // Sin JavaScript, estos enlaces abren WhatsApp directamente.
+    document.querySelectorAll("[data-stay-open]").forEach((trigger) =>
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        dialog.showModal();
+      }),
+    );
+
+    form.querySelector("[data-stay-close]")?.addEventListener("click", () => dialog.close());
+    // El formulario cubre toda la ventana: un clic sobre el propio dialog es un clic en el fondo.
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    // Al corregir un campo, su error desaparece.
+    form.addEventListener("input", (e) => {
+      const field = (e.target as HTMLElement).closest<HTMLElement>("[data-field]");
+      if (field && value(field.dataset.field!)) validate(field);
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const invalid = fields.filter((field) => !validate(field));
+      if (invalid.length) {
+        invalid[0].querySelector("input")?.focus();
+        return;
+      }
+
+      const message = [
+        "¡Hola! Quiero una página web para mi alojamiento.",
+        "",
+        `*Alojamiento:* ${value("tipo")}`,
+        `*Ubicación:* ${value("ubicacion")}`,
+        `*Página web:* ${value("web")}`,
+      ].join("\n");
+      const url = `${form.dataset.url}?text=${encodeURIComponent(message)}`;
+
+      const opened = window.open(url, "_blank");
+      if (opened) opened.opener = null;
+      else window.location.href = url; // Ventana emergente bloqueada.
+      dialog.close();
+    });
+  }
+</script>

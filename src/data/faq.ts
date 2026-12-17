@@ -68,7 +68,7 @@ export const SERVICES = [
   {
     name: "Páginas web para alojamientos con reservas",
     description:
-      "Webs para hoteles, cabañas, glampings y casas de alquiler con calendario de disponibilidad, precios por temporada, gestión de reservas y sincronización con Booking y Airbnb.",
+      "Webs para cabañas, casas de huéspedes y apartamentos por días con calendario de disponibilidad, precios por temporada, gestión de reservas y sincronización con Booking y Airbnb.",
   },
   {
     name: "Visibilidad en buscadores de IA",
