@@ -4,6 +4,7 @@ import { WHATSAPP_URL } from "../config";
 
 // Ventana con tres datos que arma el mensaje de WhatsApp.
 // La abre cualquier elemento de la página con el atributo data-stay-open.
+// Si el atributo trae un valor, se agrega al mensaje como la opción que le interesa.
 const TYPES = ["Cabaña", "Casa de huéspedes", "Apartamento por días", "Otro"];
 const WEB = [
   { value: "Ya tengo", label: "Sí, ya tengo" },
@@ -121,9 +122,11 @@ const WEB = [
     };
 
     // Sin JavaScript, estos enlaces abren WhatsApp directamente.
-    document.querySelectorAll("[data-stay-open]").forEach((trigger) =>
+    let plan = "";
+    document.querySelectorAll<HTMLElement>("[data-stay-open]").forEach((trigger) =>
       trigger.addEventListener("click", (e) => {
         e.preventDefault();
+        plan = trigger.dataset.stayOpen ?? "";
         dialog.showModal();
       }),
     );
@@ -154,6 +157,7 @@ const WEB = [
         `*Alojamiento:* ${value("tipo")}`,
         `*Ubicación:* ${value("ubicacion")}`,
         `*Página web:* ${value("web")}`,
+        ...(plan ? [`*Me interesa:* ${plan}`] : []),
       ].join("\n");
       const url = `${form.dataset.url}?text=${encodeURIComponent(message)}`;
 

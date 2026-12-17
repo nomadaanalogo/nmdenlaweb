@@ -31,13 +31,28 @@ const FEATURES = [
   },
   {
     icon: "message" as const,
-    title: "Reservan por WhatsApp",
+    title: "Reservan directo contigo",
     text: "Te llegan las fechas y el total listos.",
   },
   {
     icon: "mapPin" as const,
     title: "Te encuentran en Google",
     text: "Preparada para Google y Maps.",
+  },
+];
+
+const PLANS = [
+  {
+    icon: "message" as const,
+    title: "Reservas por WhatsApp",
+    text: "Tú confirmas cada reserva.",
+    points: ["El huésped elige fechas y ve el total", "Te escribe con todo listo", "Acuerdan el pago por el chat"],
+  },
+  {
+    icon: "card" as const,
+    title: "Reservas con pago en línea",
+    text: "Se confirman solas, aunque estés durmiendo.",
+    points: ["Cobras un anticipo o el total", "Con Wompi o Mercado Pago", "El dinero llega a tu cuenta"],
   },
 ];
 
@@ -73,7 +88,7 @@ const DELAY_CLASSES = ["reveal-delay-1", "reveal-delay-2", "reveal-delay-3"];
 
 <Layout
   title="Páginas web para cabañas y apartamentos por días | nmdenlaweb"
-  description="Páginas web para cabañas, casas de huéspedes y apartamentos por días. Calendario, reservas por WhatsApp y sincronización con Airbnb y Booking."
+  description="Páginas web para cabañas, casas de huéspedes y apartamentos por días. Calendario, reservas por WhatsApp o con pago en línea y sincronización con Airbnb y Booking."
   faq={FAQ_ALOJAMIENTOS}
 >
   <Nav home={false} />
@@ -93,12 +108,12 @@ const DELAY_CLASSES = ["reveal-delay-1", "reveal-delay-2", "reveal-delay-3"];
             <span>Cabañas, casas de huéspedes y apartamentos</span>
           </span>
 
-          <h1 class="animate-fade-up font-display text-balance text-[2.1rem] font-bold leading-[1.05] tracking-[-0.03em] text-white [animation-delay:90ms] sm:text-5xl md:text-6xl">
-            Recibe reservas directas. <span class="text-gradient inline-block">Sin comisiones.</span>
+          <h1 class="animate-fade-up font-display text-balance text-[2.1rem] font-bold leading-[1.05] tracking-[-0.03em] text-white [animation-delay:90ms] sm:text-5xl md:text-6xl lg:text-5xl">
+            Reservas directas. <span class="text-gradient block">Sin comisiones de Airbnb ni Booking.</span>
           </h1>
 
           <p class="animate-fade-up max-w-xl text-base leading-relaxed text-muted [animation-delay:180ms] md:text-xl">
-            Tu propia web, con calendario y reservas por WhatsApp.
+            Tu propia web, con calendario. Reservan por WhatsApp o pagan en línea.
           </p>
 
           <div class="animate-fade-up mt-1 flex w-full flex-col items-center gap-3 [animation-delay:270ms] sm:w-auto sm:flex-row lg:items-start">
@@ -166,6 +181,53 @@ const DELAY_CLASSES = ["reveal-delay-1", "reveal-delay-2", "reveal-delay-3"];
                 </div>
                 <h3 class="font-display text-lg font-semibold leading-snug text-white md:text-xl">{item.title}</h3>
                 <p class="text-sm leading-relaxed text-muted md:text-base">{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- Formas de reservar ---------- -->
+    <section id="opciones" class="section-scroll-offset relative overflow-x-clip border-t border-line">
+      <div class="relative mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 md:px-10 md:py-28">
+        <div class="reveal mb-8 text-center md:mb-14">
+          <p class="mb-2 text-xs uppercase tracking-[0.25em] text-muted md:mb-3 md:text-sm">Dos opciones</p>
+          <h2 class="font-display text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            ¿Cómo quieres <span class="text-gradient">recibir reservas?</span>
+          </h2>
+        </div>
+
+        <ul class="grid gap-4 md:grid-cols-2 md:gap-6">
+          {
+            PLANS.map((plan, i) => (
+              <li class:list={["reveal group service-card", DELAY_CLASSES[i]]}>
+                <div class="service-icon">
+                  <Icon name={plan.icon} class="icon-neon h-8 w-8 md:h-10 md:w-10" />
+                </div>
+                <div>
+                  <h3 class="font-display text-xl font-semibold leading-snug text-white md:text-2xl">{plan.title}</h3>
+                  <p class="mt-1 text-sm text-muted md:text-base">{plan.text}</p>
+                </div>
+                <ul class="mb-2 flex flex-col gap-2.5 text-sm text-white md:text-base">
+                  {plan.points.map((point) => (
+                    <li class="flex items-start gap-3">
+                      <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-neon" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={WA_STAY}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-stay-open={plan.title}
+                  aria-label={`Quiero esta opción: ${plan.title}`}
+                  class="btn-whatsapp mt-auto w-full"
+                >
+                  <WhatsAppIcon class="h-5 w-5" />
+                  Quiero esta opción
+                </a>
               </li>
             ))
           }

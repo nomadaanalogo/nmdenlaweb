@@ -8,7 +8,11 @@ export const FAQ_ALOJAMIENTOS = [
   },
   {
     q: "¿Pago comisión por cada reserva?",
-    a: "No. La reserva directa llega a tu WhatsApp, sin comisión de plataforma.",
+    a: "No pagas comisión de Airbnb ni Booking. Si cobras en línea, la pasarela cobra su tarifa por cada pago.",
+  },
+  {
+    q: "¿Cómo recibo los pagos en línea?",
+    a: "Con Wompi o Mercado Pago, en una cuenta a tu nombre. El dinero es tuyo y no pasa por nosotros.",
   },
   {
     q: "¿Sirve si solo tengo una cabaña o un apartamento?",
